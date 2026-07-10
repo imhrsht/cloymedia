@@ -649,6 +649,65 @@ button { font-family: inherit; background: none; border: none; cursor: pointer; 
   margin: 0;
 }
 
+/* Scroll progress bar */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  width: 0;
+  background: var(--yellow);
+  z-index: 100;
+  pointer-events: none;
+}
+
+/* Header condenses on scroll */
+.header-inner { transition: height 0.25s ease; }
+.site-header { transition: box-shadow 0.25s ease; }
+.site-header.scrolled .header-inner { height: 58px; }
+.site-header.scrolled { box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45); }
+
+/* Hero entrance sequence */
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: none; }
+}
+
+.hero .eyebrow { animation: fade-up 0.7s ease both; }
+.hero-title { animation: fade-up 0.7s ease 0.1s both; }
+.hero-sub { animation: fade-up 0.7s ease 0.2s both; }
+.hero .hero-ctas { animation: fade-up 0.7s ease 0.3s both; }
+.stat-row { animation: fade-up 0.7s ease 0.4s both; }
+
+/* Cursor spotlight on cards */
+.spot { position: relative; }
+.spot::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 209, 46, 0.09), transparent 65%);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  pointer-events: none;
+}
+.spot:hover::before { opacity: 1; }
+
+/* Button arrow nudge */
+.btn .arrow { transition: transform 0.2s ease; }
+.btn:hover .arrow { transform: translate(2px, -2px); }
+
+/* Tags light up with their card */
+.tag { transition: border-color 0.2s ease, color 0.2s ease; }
+.engine-card:hover .tag {
+  border-color: rgba(255, 209, 46, 0.3);
+  color: var(--text);
+}
+
+/* Content rows slide on hover */
+.content-row { transition: transform 0.2s ease; }
+.content-row:hover { transform: translateX(6px); }
+
 /* Scroll reveal */
 .reveal {
   opacity: 0;
@@ -665,6 +724,10 @@ button { font-family: inherit; background: none; border: none; cursor: pointer; 
   .reveal { opacity: 1; transform: none; transition: none; }
   .marquee-track { animation: none; }
   html { scroll-behavior: auto; }
+  .hero .eyebrow, .hero-title, .hero-sub, .hero .hero-ctas, .stat-row { animation: none; }
+  .spot::before { display: none; }
+  .content-row, .content-row:hover { transform: none; }
+  .scroll-progress { display: none; }
 }
 
 /* Responsive */
